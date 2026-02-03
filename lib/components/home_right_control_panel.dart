@@ -17,7 +17,12 @@ class _HomeRightControlPanelState extends State<HomeRightControlPanel> {
   Widget build(BuildContext context) {
     return SizedBox(
       child: Column(
-        children: [HomeRightInfo(), HomeRightDiverMode(), HomeRightOperation()],
+        children: [
+          SizedBox(height: 10),
+          HomeRightInfo(),
+          HomeRightDiverMode(),
+          HomeRightOperation(),
+        ],
       ),
     );
   }

@@ -71,32 +71,6 @@ class _HeaderMessageBoxState extends State<HeaderMessageBox> {
                     size: 18,
                   ),
                 ),
-                // 未读消息数量徽章
-                if (unreadCount > 0)
-                  Positioned(
-                    right: -4,
-                    top: -4,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        color: Colors.red,
-                        shape: BoxShape.circle,
-                      ),
-                      constraints: const BoxConstraints(
-                        minWidth: 16,
-                        minHeight: 16,
-                      ),
-                      child: Text(
-                        unreadCount > 9 ? '9+' : '$unreadCount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
               ],
             ),
             const SizedBox(width: 12),
@@ -115,7 +89,7 @@ class _HeaderMessageBoxState extends State<HeaderMessageBox> {
                 ),
                 if (unreadCount > 0)
                   Text(
-                    '$unreadCount new message${unreadCount > 1 ? 's' : ''}',
+                    'SYSTEM IDLE',
                     style: TextStyle(
                       color: Colors.white.withOpacity(0.6),
                       fontSize: 11,
@@ -124,12 +98,6 @@ class _HeaderMessageBoxState extends State<HeaderMessageBox> {
               ],
             ),
             const SizedBox(width: 8),
-            // 箭头图标
-            Icon(
-              Icons.arrow_forward_ios,
-              color: Colors.white.withOpacity(0.5),
-              size: 12,
-            ),
           ],
         ),
       ),

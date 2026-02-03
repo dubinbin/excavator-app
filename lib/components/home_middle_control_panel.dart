@@ -11,6 +11,17 @@ class _HomeMiddleControlPanelState extends State<HomeMiddleControlPanel> {
   double volume = 0.5;
   String selectedMode = 'TRAINING';
 
+  IconData getModeIcon(String? mode) {
+    if (mode == 'TRAINING') {
+      return Icons.train;
+    } else if (mode == 'SIMULATION') {
+      return Icons.monitor;
+    } else if (mode == 'CHALLENGE') {
+      return Icons.build;
+    }
+    return Icons.build;
+  }
+
   Widget _buildModeButton(String mode) {
     final bool isSelected = selectedMode == mode;
     return Expanded(
@@ -22,20 +33,31 @@ class _HomeMiddleControlPanelState extends State<HomeMiddleControlPanel> {
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: isSelected
-              ? const Color(0xFFFFEB3B)
+              ? const Color.fromARGB(222, 255, 230, 0)
               : Colors.grey[800],
           foregroundColor: isSelected ? Colors.black : Colors.white,
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
-        child: Text(
-          mode,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: isSelected ? Colors.black : Colors.white,
-          ),
-          textAlign: TextAlign.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              getModeIcon(mode),
+              color: isSelected ? Colors.black : Colors.white,
+              size: 14,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              mode,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+                color: isSelected ? Colors.black : Colors.white,
+              ),
+            ),
+            const SizedBox(width: 5),
+          ],
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:excavator_app/features/setting/setting_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:excavator_app/features/home/home_page.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,11 @@ final GoRouter router = GoRouter(
       name: 'home', // 可选：命名路由，方便 context.goNamed('home')
       builder: (context, state) => const HomePage(),
     ),
-
+    GoRoute(
+      path: '/setting',
+      name: 'setting',
+      builder: (context, state) => const SettingPage(),
+    ),
     // 后续加路由示例：
     // GoRoute(
     //   path: '/profile',

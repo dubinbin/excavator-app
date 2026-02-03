@@ -25,7 +25,7 @@ class HomeLeftStatus extends StatelessWidget {
         color: const Color.fromARGB(189, 0, 0, 0),
         border: Border.all(
           color: const Color.fromARGB(255, 87, 171, 255),
-          width: 3.0,
+          width: 1.5,
           style: BorderStyle.solid,
         ),
         boxShadow: [
@@ -52,8 +52,8 @@ class HomeLeftStatus extends StatelessWidget {
               onTap: () {},
               child: Row(
                 children: [
-                  Image.asset('assets/start.png', width: 16.0, height: 16.0),
-                  const SizedBox(width: 10.0),
+                  Image.asset('assets/start.png', width: 12.0, height: 12.0),
+                  const SizedBox(width: 5.0),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -61,11 +61,12 @@ class HomeLeftStatus extends StatelessWidget {
                       Text(
                         'START',
                         style: TextStyle(
-                          fontSize: 10.0,
+                          fontSize: 8.0,
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
+                      SizedBox(width: 10),
                     ],
                   ),
                 ],

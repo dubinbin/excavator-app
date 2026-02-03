@@ -1,3 +1,4 @@
+import 'package:excavator_app/components/background_panel.dart';
 import 'package:flutter/material.dart';
 
 class HomeRightOperation extends StatefulWidget {
@@ -124,7 +125,12 @@ class _HomeRightOperationState extends State<HomeRightOperation> {
   Widget _buildLiftControl() {
     return Container(
       margin: const EdgeInsets.only(bottom: 3.0),
-      padding: const EdgeInsets.only(bottom: 3.0, left: 5.0, right: 5.0),
+      padding: const EdgeInsets.only(
+        top: 10.0,
+        bottom: 25.0,
+        left: 5.0,
+        right: 5.0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -132,6 +138,7 @@ class _HomeRightOperationState extends State<HomeRightOperation> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12.0, left: 4.0),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
                   width: 4,
@@ -185,29 +192,14 @@ class _HomeRightOperationState extends State<HomeRightOperation> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return BackgroundPanel(
       margin: const EdgeInsets.only(
         bottom: 5.0,
         left: 10.0,
         right: 10.0,
         top: 5.0,
       ),
-      padding: const EdgeInsets.all(16.0),
-      decoration: BoxDecoration(
-        color: const Color.fromARGB(0, 42, 42, 42),
-        boxShadow: [
-          BoxShadow(
-            color: const Color.fromARGB(255, 0, 0, 0),
-            blurRadius: 15.0,
-            offset: const Offset(5, 10),
-          ),
-        ],
-        borderRadius: BorderRadius.circular(15.0),
-        image: const DecorationImage(
-          image: AssetImage('assets/bg.png'),
-          fit: BoxFit.cover,
-        ),
-      ),
+      padding: const EdgeInsets.only(bottom: 5.0, left: 5.0, right: 5.0),
       child: _buildLiftControl(),
     );
   }

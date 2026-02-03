@@ -36,6 +36,7 @@ class _CircularKnobControlState extends State<CircularKnobControl> {
       child: Column(
         children: [
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(widget.icon, color: const Color(0xFFFFEB3B), size: 20),
               const SizedBox(width: 8),
@@ -146,11 +147,11 @@ class _CircularKnobControlState extends State<CircularKnobControl> {
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            '${widget.valueLabel}: ${widget.value}',
-            style: const TextStyle(color: Colors.white, fontSize: 14),
-          ),
+          // const SizedBox(height: 12),
+          // Text(
+          //   '${widget.valueLabel}: ${widget.value}',
+          //   style: const TextStyle(color: Colors.white, fontSize: 14),
+          // ),
         ],
       ),
     );

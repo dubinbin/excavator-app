@@ -12,7 +12,7 @@ class HomeLeftEmergency extends StatelessWidget {
         color: const Color.fromARGB(189, 0, 0, 0),
         border: Border.all(
           color: const Color.fromARGB(255, 227, 41, 41),
-          width: 3.0,
+          width: 1.5,
           style: BorderStyle.solid,
         ),
         boxShadow: [
@@ -39,8 +39,8 @@ class HomeLeftEmergency extends StatelessWidget {
               onTap: () {},
               child: Row(
                 children: [
-                  Image.asset('assets/stop.png', width: 16.0, height: 16.0),
-                  const SizedBox(width: 10.0),
+                  Image.asset('assets/stop.png', width: 12.0, height: 12.0),
+                  const SizedBox(width: 5.0),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -48,11 +48,12 @@ class HomeLeftEmergency extends StatelessWidget {
                       Text(
                         'EMERGENCY STOP',
                         style: TextStyle(
-                          fontSize: 10.0,
+                          fontSize: 8.0,
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
+                      SizedBox(width: 10),
                     ],
                   ),
                 ],

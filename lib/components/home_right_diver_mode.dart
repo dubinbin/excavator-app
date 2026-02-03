@@ -1,3 +1,4 @@
+import 'package:excavator_app/components/background_panel.dart';
 import 'package:excavator_app/components/circular_knob_control.dart';
 import 'package:flutter/material.dart';
 
@@ -13,29 +14,9 @@ class _HomeRightDiverModeState extends State<HomeRightDiverMode> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(
-        bottom: 5.0,
-        left: 10.0,
-        right: 10.0,
-        top: 5.0,
-      ),
-      padding: const EdgeInsets.only(bottom: 5.0, left: 12.0, right: 12.0),
-      decoration: BoxDecoration(
-        color: const Color.fromARGB(0, 42, 42, 42),
-        boxShadow: [
-          BoxShadow(
-            color: const Color.fromARGB(255, 0, 0, 0),
-            blurRadius: 15.0,
-            offset: const Offset(5, 10),
-          ),
-        ],
-        borderRadius: BorderRadius.circular(15.0),
-        image: const DecorationImage(
-          image: AssetImage('assets/bg.png'),
-          fit: BoxFit.cover,
-        ),
-      ),
+    return BackgroundPanel(
+      margin: const EdgeInsets.only(bottom: 5.0, top: 5.0),
+      padding: const EdgeInsets.only(left: 12.0, right: 12.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

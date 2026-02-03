@@ -1,3 +1,4 @@
+import 'package:excavator_app/components/background_panel.dart';
 import 'package:flutter/material.dart';
 
 class HomeLeftSliderControl extends StatefulWidget {
@@ -22,134 +23,137 @@ class _HomeLeftSliderControlState extends State<HomeLeftSliderControl> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: 10.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Column(
-            children: [
-              Text(
-                'MAX',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+    return BackgroundPanel(
+      margin: EdgeInsets.only(left: 10.0, right: 10.0, bottom: 5),
+      child: Container(
+        margin: EdgeInsets.only(top: 10.0, bottom: 14),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Column(
+              children: [
+                Text(
+                  'MAX',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              SizedBox(height: 8),
-              RotatedBox(
-                quarterTurns: 3,
-                child: SizedBox(
-                  child: SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                      // 轨道颜色
-                      inactiveTrackColor: const Color(0xFF1A1A1A), // 碳黑色
-                      activeTrackColor: const Color(0xFFFFEB3B), // 亮黄色
-                      // 滑块颜色
-                      thumbColor: const Color.fromARGB(255, 117, 117, 117),
-                      // 自定义滑块形状：圆角方形，中间有黄线
-                      thumbShape: const _CustomThumbShape(),
-                      // 自定义轨道形状：显示刻度并高亮当前档位
-                      trackShape: _CustomTrackShape(
-                        divisions: divisions,
+                SizedBox(height: 8),
+                RotatedBox(
+                  quarterTurns: 3,
+                  child: SizedBox(
+                    child: SliderTheme(
+                      data: SliderTheme.of(context).copyWith(
+                        // 轨道颜色
+                        inactiveTrackColor: const Color(0xFF1A1A1A), // 碳黑色
+                        activeTrackColor: const Color(0xFFFFEB3B), // 亮黄色
+                        // 滑块颜色
+                        thumbColor: const Color.fromARGB(255, 117, 117, 117),
+                        // 自定义滑块形状：圆角方形，中间有黄线
+                        thumbShape: const _CustomThumbShape(),
+                        // 自定义轨道形状：显示刻度并高亮当前档位
+                        trackShape: _CustomTrackShape(
+                          divisions: divisions,
+                          min: min,
+                          max: max,
+                          currentValue: volume,
+                        ),
+                        // 轨道高度
+                        trackHeight: 18.0,
+                      ),
+                      child: Slider(
                         min: min,
                         max: max,
-                        currentValue: volume,
+                        value: volume,
+                        divisions: divisions,
+                        onChanged: (double value) {
+                          // 实现档位阻尼感：snap到最近的档位
+                          final double snappedValue = _snapToDivision(value);
+                          setState(() {
+                            volume = snappedValue;
+                          });
+                        },
                       ),
-                      // 轨道高度
-                      trackHeight: 18.0,
-                    ),
-                    child: Slider(
-                      min: min,
-                      max: max,
-                      value: volume,
-                      divisions: divisions,
-                      onChanged: (double value) {
-                        // 实现档位阻尼感：snap到最近的档位
-                        final double snappedValue = _snapToDivision(value);
-                        setState(() {
-                          volume = snappedValue;
-                        });
-                      },
                     ),
                   ),
                 ),
-              ),
-              SizedBox(height: 10),
-              Text(
-                'LEFT TRACK',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+                SizedBox(height: 10),
+                Text(
+                  'LEFT TRACK',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          Column(
-            children: [
-              Text(
-                'MAX',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+              ],
+            ),
+            Column(
+              children: [
+                Text(
+                  'MAX',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              SizedBox(height: 8),
+                SizedBox(height: 8),
 
-              RotatedBox(
-                quarterTurns: 3,
-                child: SizedBox(
-                  child: SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                      // 轨道颜色
-                      inactiveTrackColor: const Color(0xFF1A1A1A), // 碳黑色
-                      activeTrackColor: const Color(0xFFFFEB3B), // 亮黄色
-                      // 滑块颜色
-                      thumbColor: const Color.fromARGB(255, 117, 117, 117),
-                      // 自定义滑块形状：圆角方形，中间有黄线
-                      thumbShape: const _CustomThumbShape(),
-                      // 自定义轨道形状：显示刻度并高亮当前档位
-                      trackShape: _CustomTrackShape(
-                        divisions: divisions,
+                RotatedBox(
+                  quarterTurns: 3,
+                  child: SizedBox(
+                    child: SliderTheme(
+                      data: SliderTheme.of(context).copyWith(
+                        // 轨道颜色
+                        inactiveTrackColor: const Color(0xFF1A1A1A), // 碳黑色
+                        activeTrackColor: const Color(0xFFFFEB3B), // 亮黄色
+                        // 滑块颜色
+                        thumbColor: const Color.fromARGB(255, 117, 117, 117),
+                        // 自定义滑块形状：圆角方形，中间有黄线
+                        thumbShape: const _CustomThumbShape(),
+                        // 自定义轨道形状：显示刻度并高亮当前档位
+                        trackShape: _CustomTrackShape(
+                          divisions: divisions,
+                          min: min,
+                          max: max,
+                          currentValue: volume,
+                        ),
+                        // 轨道高度
+                        trackHeight: 18.0,
+                      ),
+                      child: Slider(
                         min: min,
                         max: max,
-                        currentValue: volume,
+                        value: volume,
+                        divisions: divisions,
+                        onChanged: (double value) {
+                          // 实现档位阻尼感：snap到最近的档位
+                          final double snappedValue = _snapToDivision(value);
+                          setState(() {
+                            volume = snappedValue;
+                          });
+                        },
                       ),
-                      // 轨道高度
-                      trackHeight: 18.0,
-                    ),
-                    child: Slider(
-                      min: min,
-                      max: max,
-                      value: volume,
-                      divisions: divisions,
-                      onChanged: (double value) {
-                        // 实现档位阻尼感：snap到最近的档位
-                        final double snappedValue = _snapToDivision(value);
-                        setState(() {
-                          volume = snappedValue;
-                        });
-                      },
                     ),
                   ),
                 ),
-              ),
-              SizedBox(height: 10),
-              Text(
-                'RIGHT TRACK',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
+                SizedBox(height: 10),
+                Text(
+                  'RIGHT TRACK',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -161,7 +165,7 @@ class _CustomThumbShape extends SliderComponentShape {
 
   @override
   Size getPreferredSize(bool isEnabled, bool isDiscrete) {
-    return const Size(20, 20);
+    return const Size(10, 10);
   }
 
   @override
@@ -245,13 +249,13 @@ class _CustomTrackShape extends SliderTrackShape {
     // 计算轨道中心Y坐标，确保进度条在中间
     final double trackCenterY = trackRect.center.dy;
     final double trackHeight = trackRect.height;
-    final double progressBarHeight = trackHeight * 0.55; // 进度条高度为轨道的60%
+    final double progressBarHeight = trackHeight * 0.6; // 进度条高度为轨道的60%
 
     // 绘制凹陷轨道背景（带阴影效果）
     // 增加轨道高度，让它绘制得更高一些
     // 轨道背景需要延伸到两端（包括留出的空间），所以需要扩展绘制区域
     final double tickMargin = 15.0;
-    final double extraHeight = 4.0; // 额外增加的高度
+    final double extraHeight = 2.0; // 额外增加的高度
     final double adjustedTrackHeight = trackHeight + extraHeight;
     // 轨道背景向左扩展，覆盖整个视觉区域
     final RRect trackRRect = RRect.fromRectAndRadius(
@@ -300,12 +304,12 @@ class _CustomTrackShape extends SliderTrackShape {
     if (progressWidth > 0) {
       final RRect progressRRect = RRect.fromRectAndRadius(
         Rect.fromLTWH(
-          trackRect.left + 4,
+          trackRect.left - 8,
           trackCenterY - progressBarHeight / 2,
           progressWidth,
           progressBarHeight,
         ),
-        Radius.circular(progressBarHeight / 10),
+        Radius.circular(progressBarHeight / 3),
       );
       final Paint activePaint = Paint()
         ..color = sliderTheme.activeTrackColor ?? const Color(0xFFFFEB3B)
@@ -314,7 +318,6 @@ class _CustomTrackShape extends SliderTrackShape {
     }
 
     // 绘制刻度条
-    // 轨道已经缩短了，刻度直接基于轨道宽度计算
     final double step = (max - min) / divisions;
     final Paint tickPaint = Paint()
       ..strokeWidth = 2.0

@@ -1,7 +1,9 @@
 import 'package:excavator_app/components/header_message_box.dart';
+import 'package:excavator_app/components/home_appbar_connect.dart';
 import 'package:excavator_app/components/home_left_emergency.dart';
 import 'package:excavator_app/components/home_left_status.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 import 'package:excavator_app/components/home_left_control_panel.dart';
 import 'package:excavator_app/components/home_right_control_panel.dart';
@@ -68,6 +70,7 @@ class HomePage extends StatelessWidget {
                       child: Center(
                         child: Row(
                           children: [
+                            HomeAppbarConnect(),
                             HomeLeftStatus(),
                             HomeLeftEmergency(),
                             IconButton(
@@ -75,7 +78,9 @@ class HomePage extends StatelessWidget {
                                 Icons.settings,
                                 color: Colors.white,
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+                                context.push('/setting');
+                              },
                             ),
                           ],
                         ),
